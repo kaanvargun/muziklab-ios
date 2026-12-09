@@ -1,0 +1,13 @@
+# Mac makinesi alınabiliyor mu? (etiket denemesi, ~1 dk)
+name: mac-deneme
+on: workflow_dispatch
+jobs:
+  dene:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, macos-15, macos-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - run: uname -m; sw_vers; xcodebuild -version | head -1
