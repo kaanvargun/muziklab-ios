@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#070605" />
+  <meta name="description" content="MüzikLab: şarkını bul, dinle, karaoke yap. Ya da mırıldan, şarkın olsun." />
+  <meta name="application-name" content="MüzikLab" />
+  <meta name="apple-mobile-web-app-title" content="MüzikLab" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preload" as="image" href="/kus-512.webp" />
+  <link rel="preload" as="image" href="/kelime-muzik.webp" />
+  <link rel="preload" as="image" href="/kelime-lab.webp" />
+  <title>MüzikLab</title>
+  <script type="module" crossorigin src="/assets/index-BX9nEc64.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CfEh5nMi.css">
+</head>
+<body data-tab="home">
+  <!-- Açılış "Sahne": Android'in yerel açılışındaki kuştan devam eder; spot yanar, kuş şarkı söyler (notalar + ses halkaları),
+       sahneye yükselir, logodaki MüzikLab yazısı (logo/yazili kırpımı) iki parça, çubuklar ekolayzer, slogan. Dokununca geçilir. Stil: style.css "açılış", zamanlama: ui.js -->
+  <div id="splash" class="splash" aria-hidden="true">
+    <div class="sp-light"></div><div class="sp-floor"></div>
+    <div class="sp-stage">
+      <div class="sp-bird">
+        <i class="sp-ring"></i><i class="sp-ring"></i><i class="sp-ring"></i>
+        <svg class="sp-note n1" viewBox="0 0 24 24"><ellipse cx="7" cy="18.5" rx="4.2" ry="3.1" transform="rotate(-22 7 18.5)"/><rect x="9.9" y="3" width="1.9" height="15.4" rx=".9"/><path d="M11.8 3c.4 3.6 5.6 4.4 4.6 9.6 2.6-5.5-1.8-7-4.6-9.6z"/></svg>
+        <svg class="sp-note n2" viewBox="0 0 24 24"><ellipse cx="7" cy="18.5" rx="4.2" ry="3.1" transform="rotate(-22 7 18.5)"/><rect x="9.9" y="3" width="1.9" height="15.4" rx=".9"/><path d="M11.8 3c.4 3.6 5.6 4.4 4.6 9.6 2.6-5.5-1.8-7-4.6-9.6z"/></svg>
+        <svg class="sp-note n3" viewBox="0 0 24 24"><ellipse cx="7" cy="18.5" rx="4.2" ry="3.1" transform="rotate(-22 7 18.5)"/><rect x="9.9" y="3" width="1.9" height="15.4" rx=".9"/><path d="M11.8 3c.4 3.6 5.6 4.4 4.6 9.6 2.6-5.5-1.8-7-4.6-9.6z"/></svg>
+        <img src="/kus-512.webp" alt="" width="512" height="345" />
+      </div>
+      <div class="sp-word" role="img" aria-label="MüzikLab"><span class="sp-m"><img src="/kelime-muzik.webp" alt="" width="460" height="132" /></span><span class="sp-l"><img src="/kelime-lab.webp" alt="" width="266" height="132" /></span></div>
+      <div class="sp-eq"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i></div>
+      <p class="sp-slogan"><span style="--i:0">Dinle</span><span style="--i:1">Söyle</span><span style="--i:2">Üret</span></p>
+    </div>
+  </div>
+  <div class="backdrop" aria-hidden="true"><div class="bd-glow"></div><div class="bd-art" id="bd-art"></div></div>
+  <div id="app"></div>
+  <div id="ml-layers"></div>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "id": "/",
+  "name": "MüzikLab",
+  "short_name": "MüzikLab",
+  "description": "Şarkını bul, dinle, karaoke yap. Ya da mırıldan, şarkın olsun.",
+  "lang": "tr",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone"],
+  "orientation": "portrait",
+  "background_color": "#070605",
+  "theme_color": "#070605",
+  "categories": ["music", "entertainment"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Ara", "short_name": "Ara", "url": "/ara", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Kitaplığın", "short_name": "Kitaplık", "url": "/kitaplik", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Yıllık Özet", "short_name": "Özet", "url": "/ozet", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Stüdyo", "short_name": "Stüdyo", "url": "/studyo", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] }
+  ],
+  "share_target": { "action": "/ara", "method": "GET", "params": { "title": "title", "text": "text", "url": "url" } }
+}

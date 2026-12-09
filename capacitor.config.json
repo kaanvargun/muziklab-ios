@@ -1,0 +1,9 @@
+{
+  "appId": "net.vargun.muziklab",
+  "appName": "MüzikLab",
+  "webDir": "dist-android",
+  "android": { "allowMixedContent": false },
+  "ios": { "backgroundColor": "#070605", "contentInset": "never" },
+  "server": { "androidScheme": "https" },
+  "plugins": { "CapacitorHttp": { "enabled": false } }
+}
