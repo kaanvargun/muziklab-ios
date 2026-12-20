@@ -23,6 +23,7 @@ public class MlCastPlugin: CAPPlugin, CAPBridgedPlugin, GCKSessionManagerListene
         CAPPluginMethod(name: "play", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "pause", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "seek", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "rate", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "qload", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "qinsert", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "qremove", returnType: CAPPluginReturnPromise),
@@ -81,6 +82,15 @@ public class MlCastPlugin: CAPPlugin, CAPBridgedPlugin, GCKSessionManagerListene
             o.interval = t
             self.client?.seek(with: o)
             call.resolve()
+        }
+    }
+
+    // oynatma hızı (0,5–2x): Varsayılan Medya Alıcısı SET_PLAYBACK_RATE (Android MlCastPlugin.rate ile aynı: {r})
+    @objc func rate(_ call: CAPPluginCall) {
+        let r = Float(max(0.5, min(2.0, call.getDouble("r") ?? 1.0)))
+        ui {
+            guard let c = self.client else { return call.reject("oturum yok") }
+            self.track(c.setPlaybackRate(r), call)
         }
     }
 
@@ -277,6 +287,7 @@ public class MlCastPlugin: CAPPlugin, CAPBridgedPlugin, GCKSessionManagerListene
         var o: [String: Any] = ["state": st, "idle": idle]
         let pos = c.approximateStreamPosition()
         o["pos"] = pos.isFinite ? max(0, pos) : 0
+        o["rate"] = Double(ms.playbackRate)
         let d = ms.mediaInformation?.streamDuration ?? 0
         o["dur"] = d.isFinite ? max(0, d) : 0
         let cur = Self.info(ms.mediaInformation)
