@@ -1,6 +1,6 @@
 // Uygulama ile ana ekran widget'ı (MlWidget) arasında ortak: çalan şarkı durumu + kapak küçük görseli ve widget düğmeleri.
-// Paylaşım ORTAK ANAHTARLIK grubuyla (keychain-access-groups "<takım>.net.vargun.muziklab.paylas"): App Group'u CI açamıyor
-// (App Store Connect API'de App Group kaynağı yok, GET /v1/appGroups -> 404), anahtarlık grubu ise takımın her profilinde
+// Paylaşım ORTAK ANAHTARLIK grubuyla (keychain-access-groups "<takım>.net.vargun.muziklab.paylas"): App Group yerine
+// (App Store Connect API'de App Group ucu yok, GET /v1/appGroups -> 404; Xcode'un kaydı denenmedi), anahtarlık grubu ise takımın her profilinde
 // ("<takım>.*") hazır; portal kaydı gerekmez. Bu dosya HEM uygulama HEM widget hedefinde derlenir.
 import Foundation
 import Security
@@ -28,9 +28,15 @@ enum MlShared {
     static var pendingAction: String?
     static var pluginAlive = false
 
-    private static var group: String? {
+    private static var prefix: String? {
         guard let p = Bundle.main.object(forInfoDictionaryKey: "MlTeamPrefix") as? String, !p.isEmpty, !p.hasPrefix("$") else { return nil }
-        return p + "net.vargun.muziklab.paylas"
+        return p
+    }
+    // Sıra: Xcode imzası (açık grup "<takım>.net.vargun.muziklab.paylas") → zsign imzası (profildeki "<takım>.*" yetkisi birebir
+    // grup adı olarak) → grupsuz (imzasız simülatör). İlk başaranı kullan; uygulama ve widget aynı imzayla geldiği için aynısını seçer.
+    private static var groups: [String?] {
+        guard let p = prefix else { return [nil] }
+        return [p + "net.vargun.muziklab.paylas", p + "*", nil]
     }
 
     private static func query(_ account: String, group g: String?) -> [String: Any] {
@@ -43,7 +49,7 @@ enum MlShared {
 
     static func write(_ account: String, _ data: Data) {
         // grup yetkisi yoksa (imzasız simülatör derlemesi: errSecMissingEntitlement) grupsuz yaz: uygulama yine çalışır
-        for g in [group, nil] {
+        for g in groups {
             let q = query(account, group: g)
             let attrs: [String: Any] = [kSecValueData as String: data,
                                         kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlock]
@@ -57,7 +63,7 @@ enum MlShared {
     }
 
     static func read(_ account: String) -> Data? {
-        for g in [group, nil] {
+        for g in groups {
             var q = query(account, group: g)
             q[kSecReturnData as String] = true
             q[kSecMatchLimit as String] = kSecMatchLimitOne

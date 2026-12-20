@@ -83,7 +83,11 @@ public class MlIosPlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     @objc func widget(_ call: CAPPluginCall) {
-        var s = MlNowState(title: call.getString("title") ?? "", artist: call.getString("artist") ?? "",
+        DispatchQueue.main.async { self.widgetMain(call) } // last/artUrl yalnız ana iş parçacığında (kapak tamamlayıcısıyla yarışmasın)
+    }
+
+    private func widgetMain(_ call: CAPPluginCall) {
+        let s = MlNowState(title: call.getString("title") ?? "", artist: call.getString("artist") ?? "",
                            playing: call.getBool("playing") ?? false, color: last.color, stale: false,
                            updated: Date().timeIntervalSince1970)
         let art = call.getString("art") ?? ""
@@ -91,11 +95,15 @@ public class MlIosPlugin: CAPPlugin, CAPBridgedPlugin {
         if art != artUrl, let u = URL(string: art), art.hasPrefix("http") {
             artUrl = art
             URLSession.shared.dataTask(with: u) { [weak self] d, _, _ in
-                guard let self = self, let d = d, let img = UIImage(data: d) else { return }
+                guard let d = d, let img = UIImage(data: d) else { return }
                 let (jpg, hex) = Self.thumb(img)
-                if let jpg = jpg { MlShared.saveArt(jpg) }
-                s.color = hex; s.updated = Date().timeIntervalSince1970
-                self.last = s; MlShared.save(s); MlShared.reload()
+                DispatchQueue.main.async {
+                    // kapak inerken şarkı değiştiyse eski kapağı/durumu yazma; yalnız rengi güncel duruma ekle
+                    guard let self = self, self.artUrl == art else { return }
+                    if let jpg = jpg { MlShared.saveArt(jpg) }
+                    var cur = self.last; cur.color = hex; cur.updated = Date().timeIntervalSince1970
+                    self.last = cur; MlShared.save(cur); MlShared.reload()
+                }
             }.resume()
         } else if art.isEmpty, artUrl != "" {
             artUrl = ""; MlShared.saveArt(Data())
