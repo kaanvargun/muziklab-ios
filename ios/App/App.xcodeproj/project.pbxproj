@@ -19,7 +19,38 @@
 		9575E849302683D7004C1ED7 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9575E848302683D5004C1ED7 /* SceneDelegate.swift */; };
 		A1CA57000000000000000002 /* MlCastPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1CA57000000000000000001 /* MlCastPlugin.swift */; };
 		A1CA57000000000000000005 /* GoogleCastDynamic in Frameworks */ = {isa = PBXBuildFile; productRef = A1CA57000000000000000004 /* GoogleCastDynamic */; };
+		A1CA58000000000000000021 /* MlIosPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1CA58000000000000000001 /* MlIosPlugin.swift */; };
+		A1CA58000000000000000022 /* MlShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1CA58000000000000000003 /* MlShared.swift */; };
+		A1CA58000000000000000023 /* MlShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1CA58000000000000000003 /* MlShared.swift */; };
+		A1CA58000000000000000024 /* MlWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1CA58000000000000000004 /* MlWidget.swift */; };
+		A1CA58000000000000000025 /* MlWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A1CA58000000000000000007 /* MlWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A1CA58000000000000000026 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1CA58000000000000000008 /* WidgetKit.framework */; };
+		A1CA58000000000000000027 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1CA58000000000000000009 /* SwiftUI.framework */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A1CA58000000000000000045 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 504EC2FC1FED79650016851F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A1CA58000000000000000041;
+			remoteInfo = MlWidgetExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		A1CA58000000000000000034 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				A1CA58000000000000000025 /* MlWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		2FAD9762203C412B000D30F8 /* config.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = config.xml; sourceTree = "<group>"; };
@@ -34,6 +65,15 @@
 		9575E846302683BC004C1ED7 /* CapacitorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CapacitorView.swift; sourceTree = "<group>"; };
 		9575E848302683D5004C1ED7 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		A1CA57000000000000000001 /* MlCastPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MlCastPlugin.swift; sourceTree = "<group>"; };
+		A1CA58000000000000000001 /* MlIosPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MlIosPlugin.swift; sourceTree = "<group>"; };
+		A1CA58000000000000000002 /* App.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
+		A1CA58000000000000000003 /* MlShared.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MlShared.swift; sourceTree = "<group>"; };
+		A1CA58000000000000000004 /* MlWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MlWidget.swift; sourceTree = "<group>"; };
+		A1CA58000000000000000005 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A1CA58000000000000000006 /* MlWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MlWidget.entitlements; sourceTree = "<group>"; };
+		A1CA58000000000000000007 /* MlWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MlWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1CA58000000000000000008 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		A1CA58000000000000000009 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -46,6 +86,15 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A1CA58000000000000000032 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1CA58000000000000000026 /* WidgetKit.framework in Frameworks */,
+				A1CA58000000000000000027 /* SwiftUI.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -53,6 +102,9 @@
 			isa = PBXGroup;
 			children = (
 				504EC3061FED79650016851F /* App */,
+				A1CA58000000000000000011 /* MlShared */,
+				A1CA58000000000000000012 /* MlWidget */,
+				A1CA58000000000000000013 /* Frameworks */,
 				504EC3051FED79650016851F /* Products */,
 			);
 			sourceTree = "<group>";
@@ -61,6 +113,7 @@
 			isa = PBXGroup;
 			children = (
 				504EC3041FED79650016851F /* App.app */,
+				A1CA58000000000000000007 /* MlWidgetExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -70,6 +123,8 @@
 			children = (
 				9575E846302683BC004C1ED7 /* CapacitorView.swift */,
 				A1CA57000000000000000001 /* MlCastPlugin.swift */,
+				A1CA58000000000000000001 /* MlIosPlugin.swift */,
+				A1CA58000000000000000002 /* App.entitlements */,
 				9575E844302683A6004C1ED7 /* App.swift */,
 				50379B222058CBB4000EE86E /* capacitor.config.json */,
 				504EC3071FED79650016851F /* AppDelegate.swift */,
@@ -83,6 +138,33 @@
 			path = App;
 			sourceTree = "<group>";
 		};
+		A1CA58000000000000000011 /* MlShared */ = {
+			isa = PBXGroup;
+			children = (
+				A1CA58000000000000000003 /* MlShared.swift */,
+			);
+			path = MlShared;
+			sourceTree = "<group>";
+		};
+		A1CA58000000000000000012 /* MlWidget */ = {
+			isa = PBXGroup;
+			children = (
+				A1CA58000000000000000004 /* MlWidget.swift */,
+				A1CA58000000000000000005 /* Info.plist */,
+				A1CA58000000000000000006 /* MlWidget.entitlements */,
+			);
+			path = MlWidget;
+			sourceTree = "<group>";
+		};
+		A1CA58000000000000000013 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				A1CA58000000000000000008 /* WidgetKit.framework */,
+				A1CA58000000000000000009 /* SwiftUI.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -93,10 +175,12 @@
 				504EC3001FED79650016851F /* Sources */,
 				504EC3011FED79650016851F /* Frameworks */,
 				504EC3021FED79650016851F /* Resources */,
+				A1CA58000000000000000034 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				A1CA58000000000000000046 /* PBXTargetDependency */,
 			);
 			name = App;
 			packageProductDependencies = (
@@ -106,6 +190,23 @@
 			productName = App;
 			productReference = 504EC3041FED79650016851F /* App.app */;
 			productType = "com.apple.product-type.application";
+		};
+		A1CA58000000000000000041 /* MlWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1CA58000000000000000042 /* Build configuration list for PBXNativeTarget "MlWidgetExtension" */;
+			buildPhases = (
+				A1CA58000000000000000031 /* Sources */,
+				A1CA58000000000000000032 /* Frameworks */,
+				A1CA58000000000000000033 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MlWidgetExtension;
+			productName = MlWidgetExtension;
+			productReference = A1CA58000000000000000007 /* MlWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -119,6 +220,10 @@
 					504EC3031FED79650016851F = {
 						CreatedOnToolsVersion = 9.2;
 						LastSwiftMigration = 1100;
+						ProvisioningStyle = Automatic;
+					};
+					A1CA58000000000000000041 = {
+						CreatedOnToolsVersion = 15.0;
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -141,6 +246,7 @@
 			projectRoot = "";
 			targets = (
 				504EC3031FED79650016851F /* App */,
+				A1CA58000000000000000041 /* MlWidgetExtension */,
 			);
 		};
 /* End PBXProject section */
@@ -158,6 +264,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A1CA58000000000000000033 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -169,11 +282,30 @@
 				504EC3081FED79650016851F /* AppDelegate.swift in Sources */,
 				9575E847302683C1004C1ED7 /* CapacitorView.swift in Sources */,
 				A1CA57000000000000000002 /* MlCastPlugin.swift in Sources */,
+				A1CA58000000000000000021 /* MlIosPlugin.swift in Sources */,
+				A1CA58000000000000000022 /* MlShared.swift in Sources */,
 				9575E849302683D7004C1ED7 /* SceneDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A1CA58000000000000000031 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1CA58000000000000000024 /* MlWidget.swift in Sources */,
+				A1CA58000000000000000023 /* MlShared.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A1CA58000000000000000046 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A1CA58000000000000000041 /* MlWidgetExtension */;
+			targetProxy = A1CA58000000000000000045 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
 		504EC3101FED79650016851F /* LaunchScreen.storyboard */ = {
@@ -301,6 +433,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 				INFOPLIST_FILE = App/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -323,6 +456,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 				INFOPLIST_FILE = App/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -333,6 +467,57 @@
 				PRODUCT_BUNDLE_IDENTIFIER = net.vargun.muziklab;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A1CA58000000000000000043 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = MlWidget/MlWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = MlWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = net.vargun.muziklab.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A1CA58000000000000000044 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = MlWidget/MlWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = MlWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = net.vargun.muziklab.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -355,6 +540,15 @@
 			buildConfigurations = (
 				504EC3171FED79650016851F /* Debug */,
 				504EC3181FED79650016851F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1CA58000000000000000042 /* Build configuration list for PBXNativeTarget "MlWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1CA58000000000000000043 /* Debug */,
+				A1CA58000000000000000044 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

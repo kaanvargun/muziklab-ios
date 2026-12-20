@@ -316,5 +316,6 @@ public class MlCastPlugin: CAPPlugin, CAPBridgedPlugin, GCKSessionManagerListene
 class MlBridgeViewController: CAPBridgeViewController {
     override open func capacitorDidLoad() {
         bridge?.registerPluginInstance(MlCastPlugin())
+        bridge?.registerPluginInstance(MlIosPlugin()) // AirPlay seçici + widget köprüsü (MlIosPlugin.swift)
     }
 }

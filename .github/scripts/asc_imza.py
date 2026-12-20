@@ -1,6 +1,8 @@
 # App Store Connect API ile iOS profili (CI). Sertifika ÜRETMEZ: tüm uygulamalar tek ortak dağıtım sertifikasını kullanır
 # (Uzak\apple-imza\ortak-sertifika.py; p12'si secret ORTAK_P12_BASE64). Kullanım:
-#   python3 asc_imza.py kur <bundle> <cikis> <IOS_APP_ADHOC|IOS_APP_STORE> <onek>  -> profil.mobileprovision, kimlik.json
+#   python3 asc_imza.py kur <bundle> <cikis> <IOS_APP_ADHOC|IOS_APP_STORE> <onek> [YETENEK,...]  -> profil.mobileprovision, kimlik.json
+#     YETENEK: paket kimliğinde açılacak yetenekler (ör. PUSH_NOTIFICATIONS); profil açılmadan önce açılır ki profile girsin.
+#     Widget gibi eklentiler kendi paket kimliği ve AYRI önekle çağrılır (önek eşleşen eski profiller silinir).
 #   python3 asc_imza.py sil <cikis>   -> geçici (App Store) profili ve otomatik imzanın açtığı geliştirme sertifikalarını siler
 # Ortam: ASC_KEY_ID, ASC_ISSUER, ASC_KEY_PATH (.p8), ORTAK_SERT_ID
 import base64, json, os, sys, time, urllib.request
@@ -36,7 +38,7 @@ def dene(m, yol):
         return False
 
 
-def kur(bundle, cikis, tur, onek):
+def kur(bundle, cikis, tur, onek, yetenek=""):
     os.makedirs(cikis, exist_ok=True)
     adhoc = tur == "IOS_APP_ADHOC"
     sert = ortam("ORTAK_SERT_ID")
@@ -45,6 +47,11 @@ def kur(bundle, cikis, tur, onek):
         b = [istek("POST", "/v1/bundleIds", {"data": {"type": "bundleIds", "attributes": {
             "identifier": bundle, "name": onek, "platform": "IOS"}}})["data"]]
         print("bundle kaydedildi:", bundle)
+    var = {c["attributes"]["capabilityType"] for c in istek("GET", f"/v1/bundleIds/{b[0]['id']}/bundleIdCapabilities?limit=200")["data"]}
+    for y in [y for y in yetenek.split(",") if y and y not in var]:
+        istek("POST", "/v1/bundleIdCapabilities", {"data": {"type": "bundleIdCapabilities", "attributes": {"capabilityType": y},
+              "relationships": {"bundleId": {"data": {"type": "bundleIds", "id": b[0]["id"]}}}}})
+        print("yetenek açıldı:", y)
     # bu uygulamanın eski profilleri (Ad Hoc'ta eskisi yenisiyle değişir; profil silmek kurulu uygulamayı bozmaz, sertifika aynı)
     tag = f"{onek} {'AdHoc' if adhoc else 'CI'} "
     for p in istek("GET", "/v1/profiles?limit=200")["data"]:
@@ -79,4 +86,4 @@ def sil(cikis):
 
 
 if __name__ == "__main__":
-    kur(*sys.argv[2:6]) if sys.argv[1] == "kur" else sil(sys.argv[2])
+    kur(*sys.argv[2:7]) if sys.argv[1] == "kur" else sil(sys.argv[2])
