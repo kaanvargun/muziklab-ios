@@ -47,7 +47,7 @@ def kur(bundle, cikis, tur, onek, yetenek=""):
         b = [istek("POST", "/v1/bundleIds", {"data": {"type": "bundleIds", "attributes": {
             "identifier": bundle, "name": onek, "platform": "IOS"}}})["data"]]
         print("bundle kaydedildi:", bundle)
-    var = {c["attributes"]["capabilityType"] for c in istek("GET", f"/v1/bundleIds/{b[0]['id']}/bundleIdCapabilities?limit=200")["data"]}
+    var = {c["attributes"]["capabilityType"] for c in istek("GET", f"/v1/bundleIds/{b[0]['id']}/bundleIdCapabilities")["data"]}
     for y in [y for y in yetenek.split(",") if y and y not in var]:
         istek("POST", "/v1/bundleIdCapabilities", {"data": {"type": "bundleIdCapabilities", "attributes": {"capabilityType": y},
               "relationships": {"bundleId": {"data": {"type": "bundleIds", "id": b[0]["id"]}}}}})
