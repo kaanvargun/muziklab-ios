@@ -20,6 +20,7 @@ public class MlIosPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "routeState", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "widget", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "ack", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "instagramStory", returnType: CAPPluginReturnPromise),
     ]
 
     private var picker: AVRoutePickerView?
@@ -76,6 +77,19 @@ public class MlIosPlugin: CAPPlugin, CAPBridgedPlugin {
         return nil
     }
 
+    // ---------- Instagram Hikâye (src/app/shell/shareKit.js) ----------
+    // instagram-stories://share + pasteboard "com.instagram.sharedSticker.backgroundImage" (1080x1920 PNG, 5 dk geçerli).
+    // Instagram yüklü değilse (canOpenURL; Info.plist LSApplicationQueriesSchemes: instagram-stories) reddeder -> JS genel paylaşıma düşer.
+    @objc func instagramStory(_ call: CAPPluginCall) {
+        guard let b64 = call.getString("data"), let data = Data(base64Encoded: b64) else { return call.reject("görsel yok") }
+        DispatchQueue.main.async {
+            let appId = Bundle.main.bundleIdentifier ?? "net.vargun.muziklab"
+            guard let url = URL(string: "instagram-stories://share?source_application=\(appId)"), UIApplication.shared.canOpenURL(url) else { return call.reject("instagram-yok") }
+            UIPasteboard.general.setItems([["com.instagram.sharedSticker.backgroundImage": data]], options: [.expirationDate: Date().addingTimeInterval(300)])
+            UIApplication.shared.open(url, options: [:]) { ok in ok ? call.resolve() : call.reject("açılamadı") }
+        }
+    }
+
     // ---------- Widget ----------
     @objc func ack(_ call: CAPPluginCall) {
         var s = MlShared.state(); s.updated = Date().timeIntervalSince1970; s.stale = false; MlShared.save(s)
@@ -102,7 +116,7 @@ public class MlIosPlugin: CAPPlugin, CAPBridgedPlugin {
                     guard let self = self, self.artUrl == art else { return }
                     if let jpg = jpg { MlShared.saveArt(jpg) }
                     var cur = self.last; cur.color = hex; cur.updated = Date().timeIntervalSince1970
-                    self.last = cur; MlShared.save(cur); MlShared.reload()
+                    self.last = cur; MlShared.save(cur); MlShared.reload(); MlWatchBridge.shared.push()
                 }
             }.resume()
         } else if art.isEmpty, artUrl != "" {
@@ -111,6 +125,8 @@ public class MlIosPlugin: CAPPlugin, CAPBridgedPlugin {
         last = s
         MlShared.save(s)
         if changed { MlShared.reload() }
+        let liked = call.getBool("liked") ?? false // Apple Watch (MlWatchBridge): beğen düğmesinin durumu
+        if changed || liked != MlWatchBridge.shared.liked { MlWatchBridge.shared.liked = liked; MlWatchBridge.shared.push() }
         call.resolve()
     }
 

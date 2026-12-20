@@ -26,6 +26,10 @@
 		A1CA58000000000000000025 /* MlWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A1CA58000000000000000007 /* MlWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		A1CA58000000000000000026 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1CA58000000000000000008 /* WidgetKit.framework */; };
 		A1CA58000000000000000027 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1CA58000000000000000009 /* SwiftUI.framework */; };
+		A1CA59000000000000000021 /* MlWatchBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1CA59000000000000000001 /* MlWatchBridge.swift */; };
+		A1CA59000000000000000022 /* MlWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1CA59000000000000000002 /* MlWatchApp.swift */; };
+		A1CA59000000000000000023 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1CA59000000000000000003 /* Assets.xcassets */; };
+		A1CA59000000000000000024 /* MlWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = A1CA59000000000000000005 /* MlWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -35,6 +39,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = A1CA58000000000000000041;
 			remoteInfo = MlWidgetExtension;
+		};
+		A1CA59000000000000000045 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 504EC2FC1FED79650016851F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A1CA59000000000000000041;
+			remoteInfo = MlWatch;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -48,6 +59,17 @@
 				A1CA58000000000000000025 /* MlWidgetExtension.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1CA59000000000000000034 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				A1CA59000000000000000024 /* MlWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
@@ -74,6 +96,11 @@
 		A1CA58000000000000000007 /* MlWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MlWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		A1CA58000000000000000008 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		A1CA58000000000000000009 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		A1CA59000000000000000001 /* MlWatchBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MlWatchBridge.swift; sourceTree = "<group>"; };
+		A1CA59000000000000000002 /* MlWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MlWatchApp.swift; sourceTree = "<group>"; };
+		A1CA59000000000000000003 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A1CA59000000000000000004 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A1CA59000000000000000005 /* MlWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MlWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -95,6 +122,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A1CA59000000000000000032 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -104,6 +138,7 @@
 				504EC3061FED79650016851F /* App */,
 				A1CA58000000000000000011 /* MlShared */,
 				A1CA58000000000000000012 /* MlWidget */,
+				A1CA59000000000000000012 /* MlWatch */,
 				A1CA58000000000000000013 /* Frameworks */,
 				504EC3051FED79650016851F /* Products */,
 			);
@@ -114,6 +149,7 @@
 			children = (
 				504EC3041FED79650016851F /* App.app */,
 				A1CA58000000000000000007 /* MlWidgetExtension.appex */,
+				A1CA59000000000000000005 /* MlWatch.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -124,6 +160,7 @@
 				9575E846302683BC004C1ED7 /* CapacitorView.swift */,
 				A1CA57000000000000000001 /* MlCastPlugin.swift */,
 				A1CA58000000000000000001 /* MlIosPlugin.swift */,
+				A1CA59000000000000000001 /* MlWatchBridge.swift */,
 				A1CA58000000000000000002 /* App.entitlements */,
 				9575E844302683A6004C1ED7 /* App.swift */,
 				50379B222058CBB4000EE86E /* capacitor.config.json */,
@@ -156,6 +193,16 @@
 			path = MlWidget;
 			sourceTree = "<group>";
 		};
+		A1CA59000000000000000012 /* MlWatch */ = {
+			isa = PBXGroup;
+			children = (
+				A1CA59000000000000000002 /* MlWatchApp.swift */,
+				A1CA59000000000000000003 /* Assets.xcassets */,
+				A1CA59000000000000000004 /* Info.plist */,
+			);
+			path = MlWatch;
+			sourceTree = "<group>";
+		};
 		A1CA58000000000000000013 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
@@ -176,11 +223,13 @@
 				504EC3011FED79650016851F /* Frameworks */,
 				504EC3021FED79650016851F /* Resources */,
 				A1CA58000000000000000034 /* Embed Foundation Extensions */,
+				A1CA59000000000000000034 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				A1CA58000000000000000046 /* PBXTargetDependency */,
+				A1CA59000000000000000046 /* PBXTargetDependency */,
 			);
 			name = App;
 			packageProductDependencies = (
@@ -208,6 +257,23 @@
 			productReference = A1CA58000000000000000007 /* MlWidgetExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		A1CA59000000000000000041 /* MlWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1CA59000000000000000042 /* Build configuration list for PBXNativeTarget "MlWatch" */;
+			buildPhases = (
+				A1CA59000000000000000031 /* Sources */,
+				A1CA59000000000000000032 /* Frameworks */,
+				A1CA59000000000000000033 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MlWatch;
+			productName = MlWatch;
+			productReference = A1CA59000000000000000005 /* MlWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -223,6 +289,10 @@
 						ProvisioningStyle = Automatic;
 					};
 					A1CA58000000000000000041 = {
+						CreatedOnToolsVersion = 15.0;
+						ProvisioningStyle = Automatic;
+					};
+					A1CA59000000000000000041 = {
 						CreatedOnToolsVersion = 15.0;
 						ProvisioningStyle = Automatic;
 					};
@@ -247,6 +317,7 @@
 			targets = (
 				504EC3031FED79650016851F /* App */,
 				A1CA58000000000000000041 /* MlWidgetExtension */,
+				A1CA59000000000000000041 /* MlWatch */,
 			);
 		};
 /* End PBXProject section */
@@ -271,6 +342,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A1CA59000000000000000033 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1CA59000000000000000023 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -284,6 +363,7 @@
 				A1CA57000000000000000002 /* MlCastPlugin.swift in Sources */,
 				A1CA58000000000000000021 /* MlIosPlugin.swift in Sources */,
 				A1CA58000000000000000022 /* MlShared.swift in Sources */,
+				A1CA59000000000000000021 /* MlWatchBridge.swift in Sources */,
 				9575E849302683D7004C1ED7 /* SceneDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -297,6 +377,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A1CA59000000000000000031 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1CA59000000000000000022 /* MlWatchApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -304,6 +392,11 @@
 			isa = PBXTargetDependency;
 			target = A1CA58000000000000000041 /* MlWidgetExtension */;
 			targetProxy = A1CA58000000000000000045 /* PBXContainerItemProxy */;
+		};
+		A1CA59000000000000000046 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A1CA59000000000000000041 /* MlWatch */;
+			targetProxy = A1CA59000000000000000045 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -523,6 +616,57 @@
 			};
 			name = Release;
 		};
+		A1CA59000000000000000043 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = MlWatch/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = net.vargun.muziklab.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		A1CA59000000000000000044 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = MlWatch/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = net.vargun.muziklab.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -549,6 +693,15 @@
 			buildConfigurations = (
 				A1CA58000000000000000043 /* Debug */,
 				A1CA58000000000000000044 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1CA59000000000000000042 /* Build configuration list for PBXNativeTarget "MlWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1CA59000000000000000043 /* Debug */,
+				A1CA59000000000000000044 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

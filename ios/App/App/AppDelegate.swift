@@ -7,6 +7,7 @@ class AppDelegate: NSObject, UIApplicationDelegate {
         // Müzik uygulaması: sessiz anahtarında da çalsın, ekran kilitlenince / arka planda sürsün (Info.plist UIBackgroundModes audio)
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: [])
         try? AVAudioSession.sharedInstance().setActive(true)
+        MlWatchBridge.shared.start() // Apple Watch: saatten gelen komut uygulamayı arka planda uyandırınca da dinlesin
         return true
     }
 
