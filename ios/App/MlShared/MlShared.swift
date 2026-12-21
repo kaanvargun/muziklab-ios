@@ -20,6 +20,28 @@ struct MlNowState: Codable, Equatable {
     var updated: Double = 0     // uygulamanın son yazdığı an (Date().timeIntervalSince1970)
 }
 
+// Uygulama içi dil ("tr" | "en" | "de"; web localStorage mlLang / "ml:lang" olayı -> MlIosPlugin.setLang). Sistem dilinden bağımsız:
+// uygulama ve widget metinleri seçilen dilin .lproj paketinden okunur. Seçim ortak anahtarlıkta ("dil"): widget süreci de görür.
+enum MlL10n {
+    static let langs = ["tr", "en", "de"]
+    static func lang() -> String? {
+        guard let d = MlShared.read("dil"), let s = String(data: d, encoding: .utf8), langs.contains(s) else { return nil }
+        return s
+    }
+    @discardableResult static func setLang(_ l: String) -> Bool {
+        guard langs.contains(l), l != lang() else { return false }
+        MlShared.write("dil", Data(l.utf8))
+        return true
+    }
+    // seçilen dilin paketi (seçim yoksa sistem dilini izleyen ana paket)
+    static func bundle(_ lang: String?) -> Bundle {
+        guard let l = lang, langs.contains(l), let p = Bundle.main.path(forResource: l, ofType: "lproj"), let b = Bundle(path: p) else { return .main }
+        return b
+    }
+    static func s(_ key: String, _ lang: String?) -> String { bundle(lang).localizedString(forKey: key, value: nil, table: nil) }
+    static func s(_ key: String) -> String { s(key, lang()) }
+}
+
 enum MlShared {
     static let service = "net.vargun.muziklab.widget"
     static let kind = "MlNowPlaying"
@@ -86,6 +108,11 @@ enum MlShared {
         WidgetCenter.shared.reloadTimelines(ofKind: kind)
         #endif
     }
+    static func reloadAll() {
+        #if canImport(WidgetKit)
+        WidgetCenter.shared.reloadAllTimelines()
+        #endif
+    }
 
     // Widget düğmesi (uygulama sürecinde çalışır): JS'e ilet, uygulama 2,5 sn içinde durumu yazmazsa widget'ı "uygulamayı aç"a çevir
     static func perform(_ action: String) async {
@@ -106,21 +133,21 @@ enum MlShared {
 // AudioPlaybackIntent: sistem bunu widget sürecinde değil UYGULAMA sürecinde çalıştırır (tür iki hedefte de olmalı).
 @available(iOS 17.0, *)
 struct MlToggleIntent: AudioPlaybackIntent {
-    static var title: LocalizedStringResource = "Çal / duraklat"
+    static var title: LocalizedStringResource = "i.toggle"
     static var isDiscoverable = false
     func perform() async throws -> some IntentResult { await MlShared.perform(MlShared.state().playing ? "pause" : "play"); return .result() }
 }
 
 @available(iOS 17.0, *)
 struct MlNextIntent: AudioPlaybackIntent {
-    static var title: LocalizedStringResource = "Sonraki şarkı"
+    static var title: LocalizedStringResource = "i.next"
     static var isDiscoverable = false
     func perform() async throws -> some IntentResult { await MlShared.perform("next"); return .result() }
 }
 
 @available(iOS 17.0, *)
 struct MlPrevIntent: AudioPlaybackIntent {
-    static var title: LocalizedStringResource = "Önceki şarkı"
+    static var title: LocalizedStringResource = "i.prev"
     static var isDiscoverable = false
     func perform() async throws -> some IntentResult { await MlShared.perform("prev"); return .result() }
 }

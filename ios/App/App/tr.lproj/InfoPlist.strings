@@ -1,0 +1,4 @@
+"NSLocationWhenInUseUsageDescription" = "Yakınındaki konserleri göstermek için yaklaşık konumun kullanılır.";
+"NSMicrophoneUsageDescription" = "Mırıldandığın melodiyi ve söylediğin sesi kaydetmek için mikrofon gerekiyor.";
+"NSLocalNetworkUsageDescription" = "Müziği televizyona ya da hoparlöre yayınlamak (Chromecast) için yerel ağdaki yayın cihazlarını bulmak gerekiyor.";
+"NSBluetoothAlwaysUsageDescription" = "Yakındaki yayın cihazlarını (Chromecast) bulmak için Bluetooth kullanılabilir.";

@@ -1,0 +1,12 @@
+"n.connecting" = "Verbindung zum iPhone…";
+"n.unreachable" = "iPhone nicht erreichbar";
+"n.nothing" = "Keine Wiedergabe";
+"b.prev" = "Vorheriger Titel";
+"b.pause" = "Pause";
+"b.play" = "Wiedergabe";
+"b.next" = "Nächster Titel";
+"b.vol_down" = "Leiser";
+"b.vol_up" = "Lauter";
+"b.like" = "Gefällt mir";
+"b.unlike" = "Gefällt mir nicht mehr";
+"b.volume" = "Lautstärke";

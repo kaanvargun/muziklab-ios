@@ -1,0 +1,12 @@
+"n.connecting" = "Telefona bağlanılıyor…";
+"n.unreachable" = "Telefona ulaşılamadı";
+"n.nothing" = "Çalan şarkı yok";
+"b.prev" = "Önceki şarkı";
+"b.pause" = "Duraklat";
+"b.play" = "Çal";
+"b.next" = "Sonraki şarkı";
+"b.vol_down" = "Sesi kıs";
+"b.vol_up" = "Sesi aç";
+"b.like" = "Beğen";
+"b.unlike" = "Beğenmekten vazgeç";
+"b.volume" = "Ses düzeyi";

@@ -21,6 +21,7 @@ public class MlIosPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "widget", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "ack", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "instagramStory", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "setLang", returnType: CAPPluginReturnPromise),
     ]
 
     private var picker: AVRoutePickerView?
@@ -88,6 +89,16 @@ public class MlIosPlugin: CAPPlugin, CAPBridgedPlugin {
             UIPasteboard.general.setItems([["com.instagram.sharedSticker.backgroundImage": data]], options: [.expirationDate: Date().addingTimeInterval(300)])
             UIApplication.shared.open(url, options: [:]) { ok in ok ? call.resolve() : call.reject("açılamadı") }
         }
+    }
+
+    // ---------- Dil ----------
+    // uygulama içi dil ("tr" | "en" | "de", src/native-ios.js): ortak anahtarlığa yazılır; widget yenilenir, saate de gider
+    @objc func setLang(_ call: CAPPluginCall) {
+        let l = call.getString("lang") ?? ""
+        if MlL10n.setLang(l) {
+            DispatchQueue.main.async { MlShared.reloadAll(); MlWatchBridge.shared.push() }
+        }
+        call.resolve()
     }
 
     // ---------- Widget ----------

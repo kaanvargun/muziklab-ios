@@ -1,0 +1,4 @@
+"NSLocationWhenInUseUsageDescription" = "Your approximate location is used to show concerts near you.";
+"NSMicrophoneUsageDescription" = "The microphone is needed to record the melody you hum and your singing.";
+"NSLocalNetworkUsageDescription" = "Finding cast devices on your local network is needed to stream music to a TV or speaker (Chromecast).";
+"NSBluetoothAlwaysUsageDescription" = "Bluetooth may be used to find nearby cast devices (Chromecast).";

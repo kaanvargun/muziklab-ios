@@ -26,7 +26,7 @@ final class MlWatchBridge: NSObject, WCSessionDelegate {
         let st = MlShared.state()
         var c: [String: Any] = ["title": st.title, "artist": st.artist, "playing": st.playing, "liked": liked,
                                 "color": st.color, "vol": Double(AVAudioSession.sharedInstance().outputVolume),
-                                "t": Date().timeIntervalSince1970]
+                                "t": Date().timeIntervalSince1970, "lang": MlL10n.lang() ?? ""]
         c["art"] = Self.small(MlShared.art())
         return c
     }

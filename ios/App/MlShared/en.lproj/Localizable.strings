@@ -1,0 +1,16 @@
+"w.placeholder.title" = "Song";
+"w.placeholder.artist" = "Artist";
+"w.prev" = "Previous";
+"w.play" = "Play";
+"w.pause" = "Pause";
+"w.next" = "Next";
+"w.tap.play" = "Tap to play";
+"w.tap.resume" = "Tap to continue";
+"w.empty.artist" = "Your last played song appears here";
+"w.playing" = "Playing";
+"w.paused" = "Paused";
+"w.name" = "Now playing";
+"w.desc" = "Current song, cover art and play/pause.";
+"i.toggle" = "Play / pause";
+"i.next" = "Next song";
+"i.prev" = "Previous song";

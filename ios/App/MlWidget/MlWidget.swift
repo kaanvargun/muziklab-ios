@@ -11,17 +11,18 @@ struct MlEntry: TimelineEntry {
     let date: Date
     let s: MlNowState
     let art: UIImage?
+    var lang: String? = nil // uygulama içi dil (MlL10n); nil = sistem dili
 }
 
 struct MlProvider: TimelineProvider {
-    func placeholder(in context: Context) -> MlEntry { MlEntry(date: Date(), s: MlNowState(title: "Şarkı", artist: "Sanatçı"), art: nil) }
+    func placeholder(in context: Context) -> MlEntry { MlEntry(date: Date(), s: MlNowState(title: MlL10n.s("w.placeholder.title"), artist: MlL10n.s("w.placeholder.artist")), art: nil, lang: MlL10n.lang()) }
     func getSnapshot(in context: Context, completion: @escaping (MlEntry) -> Void) { completion(entry()) }
     func getTimeline(in context: Context, completion: @escaping (Timeline<MlEntry>) -> Void) {
         completion(Timeline(entries: [entry()], policy: .never)) // uygulama değişince reloadTimelines çağırır
     }
     private func entry() -> MlEntry {
         let d = MlShared.art()
-        return MlEntry(date: Date(), s: MlShared.state(), art: d.flatMap { $0.isEmpty ? nil : UIImage(data: $0) })
+        return MlEntry(date: Date(), s: MlShared.state(), art: d.flatMap { $0.isEmpty ? nil : UIImage(data: $0) }, lang: MlL10n.lang())
     }
 }
 
@@ -54,20 +55,21 @@ struct Kapak: View {
 
 struct Dugmeler: View {
     let s: MlNowState
+    var lang: String? = nil
     var body: some View {
         if #available(iOS 17.0, *), !s.stale, !s.title.isEmpty {
             HStack(spacing: 18) {
                 Button(intent: MlPrevIntent()) { Image(systemName: "backward.end.fill").font(.system(size: 18)) }
-                    .buttonStyle(.plain).foregroundColor(.white).accessibilityLabel("Önceki")
+                    .buttonStyle(.plain).foregroundColor(.white).accessibilityLabel(MlL10n.s("w.prev", lang))
                 Button(intent: MlToggleIntent()) {
                     Image(systemName: s.playing ? "pause.fill" : "play.fill").font(.system(size: 16, weight: .bold))
                         .foregroundColor(vurguUst).frame(width: 36, height: 36).background(Circle().fill(vurgu))
-                }.buttonStyle(.plain).accessibilityLabel(s.playing ? "Duraklat" : "Çal")
+                }.buttonStyle(.plain).accessibilityLabel(MlL10n.s(s.playing ? "w.pause" : "w.play", lang))
                 Button(intent: MlNextIntent()) { Image(systemName: "forward.end.fill").font(.system(size: 18)) }
-                    .buttonStyle(.plain).foregroundColor(.white).accessibilityLabel("Sonraki")
+                    .buttonStyle(.plain).foregroundColor(.white).accessibilityLabel(MlL10n.s("w.next", lang))
             }
         } else {
-            Text(s.title.isEmpty ? "Çalmak için dokun" : "Devam etmek için dokun").font(.system(size: 12, weight: .medium)).foregroundColor(Color(white: 0.7))
+            Text(MlL10n.s(s.title.isEmpty ? "w.tap.play" : "w.tap.resume", lang)).font(.system(size: 12, weight: .medium)).foregroundColor(Color(white: 0.7))
         }
     }
 }
@@ -76,7 +78,7 @@ struct MlWidgetView: View {
     @Environment(\.widgetFamily) var family
     let e: MlEntry
     var title: String { e.s.title.isEmpty ? "MüzikLab" : e.s.title }
-    var artist: String { e.s.title.isEmpty ? "Son çalınan şarkı burada görünür" : e.s.artist }
+    var artist: String { e.s.title.isEmpty ? MlL10n.s("w.empty.artist", e.lang) : e.s.artist }
 
     var body: some View {
         switch family {
@@ -88,7 +90,7 @@ struct MlWidgetView: View {
             VStack(alignment: .leading, spacing: 1) {
                 Text(title).font(.headline).lineLimit(1)
                 Text(artist).font(.caption).lineLimit(1).opacity(0.8)
-                Label(e.s.playing ? "Çalıyor" : "Duraklatıldı", systemImage: e.s.playing ? "waveform" : "pause.fill").font(.caption2).opacity(0.7)
+                Label(MlL10n.s(e.s.playing ? "w.playing" : "w.paused", e.lang), systemImage: e.s.playing ? "waveform" : "pause.fill").font(.caption2).opacity(0.7)
             }.frame(maxWidth: .infinity, alignment: .leading).mlAccessory()
         case .systemMedium:
             HStack(spacing: 12) {
@@ -97,7 +99,7 @@ struct MlWidgetView: View {
                     Text(title).font(.system(size: 16, weight: .bold)).foregroundColor(.white).lineLimit(2)
                     Text(artist).font(.system(size: 13)).foregroundColor(Color(white: 0.72)).lineLimit(1)
                     Spacer(minLength: 6)
-                    Dugmeler(s: e.s)
+                    Dugmeler(s: e.s, lang: e.lang)
                 }.frame(maxWidth: .infinity, alignment: .leading)
             }.mlBackground(renk(e.s.color))
         default: // systemSmall: Spotify gibi büyük kapak + ad
@@ -109,7 +111,7 @@ struct MlWidgetView: View {
                         Button(intent: MlToggleIntent()) {
                             Image(systemName: e.s.playing ? "pause.fill" : "play.fill").font(.system(size: 14, weight: .bold))
                                 .foregroundColor(vurguUst).frame(width: 32, height: 32).background(Circle().fill(vurgu))
-                        }.buttonStyle(.plain).accessibilityLabel(e.s.playing ? "Duraklat" : "Çal")
+                        }.buttonStyle(.plain).accessibilityLabel(MlL10n.s(e.s.playing ? "w.pause" : "w.play", e.lang))
                     }
                 }
                 Spacer(minLength: 0)
@@ -139,8 +141,8 @@ extension View {
 struct MlNowPlayingWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: MlShared.kind, provider: MlProvider()) { e in MlWidgetView(e: e) }
-            .configurationDisplayName("Şu an çalan")
-            .description("Çalan şarkı, kapak ve çal/duraklat.")
+            .configurationDisplayName("w.name") // galeri adı: sistem dili (Localizable.strings)
+            .description("w.desc")
             .supportedFamilies([.systemSmall, .systemMedium, .accessoryRectangular, .accessoryCircular, .accessoryInline])
     }
 }

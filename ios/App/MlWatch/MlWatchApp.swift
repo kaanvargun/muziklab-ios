@@ -9,6 +9,16 @@ import SwiftUI
 import WatchConnectivity
 import WatchKit
 
+// Uygulama içi dil: telefon yükte "lang" ("tr" | "en" | "de" | "" = saat sistem dili) gönderir; saat son geleni saklar.
+enum MlL10n {
+    static let langs = ["tr", "en", "de"]
+    static func bundle(_ lang: String?) -> Bundle {
+        guard let l = lang, langs.contains(l), let p = Bundle.main.path(forResource: l, ofType: "lproj"), let b = Bundle(path: p) else { return .main }
+        return b
+    }
+    static func s(_ key: String, _ lang: String?) -> String { bundle(lang).localizedString(forKey: key, value: nil, table: nil) }
+}
+
 final class MlPhone: NSObject, ObservableObject, WCSessionDelegate {
     @Published var title = ""
     @Published var artist = ""
@@ -18,7 +28,8 @@ final class MlPhone: NSObject, ObservableObject, WCSessionDelegate {
     @Published var art: UIImage?
     @Published var tint = Color(red: 0.07, green: 0.07, blue: 0.07)
     @Published var reachable = false
-    @Published var note = ""
+    @Published var note = "" // yerelleştirme anahtarı ("n.…"), boşsa yok
+    @Published var lang = UserDefaults.standard.string(forKey: "mlLang") ?? ""
 
     override init() {
         super.init()
@@ -37,9 +48,9 @@ final class MlPhone: NSObject, ObservableObject, WCSessionDelegate {
         }
         WKInterfaceDevice.current().play(.click)
         let s = WCSession.default
-        guard s.activationState == .activated else { note = "Telefona bağlanılıyor…"; return }
+        guard s.activationState == .activated else { note = "n.connecting"; return }
         s.sendMessage(["action": action], replyHandler: { [weak self] reply in self?.apply(reply) }, errorHandler: { [weak self] _ in
-            DispatchQueue.main.async { self?.note = "Telefona ulaşılamadı" }
+            DispatchQueue.main.async { self?.note = "n.unreachable" }
         })
     }
 
@@ -47,6 +58,7 @@ final class MlPhone: NSObject, ObservableObject, WCSessionDelegate {
         DispatchQueue.main.async {
             if let v = d["title"] as? String { self.title = v }
             if let v = d["artist"] as? String { self.artist = v }
+            if let v = d["lang"] as? String { self.lang = v; UserDefaults.standard.set(v, forKey: "mlLang") }
             if let v = d["playing"] as? Bool { self.playing = v }
             if let v = d["liked"] as? Bool { self.liked = v }
             if let v = d["vol"] as? Double { self.volume = v } else if let v = d["vol"] as? Float { self.volume = Double(v) }
@@ -93,6 +105,7 @@ struct MlControls: View {
     @EnvironmentObject var phone: MlPhone
     @State private var crown: Double = 0
     @State private var lastCrown: Double = 0
+    private func t(_ k: String) -> String { MlL10n.s(k, phone.lang) }
 
     var body: some View {
         ZStack {
@@ -110,25 +123,25 @@ struct MlControls: View {
                     .frame(width: 40, height: 40).clipShape(RoundedRectangle(cornerRadius: 6))
                     .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 1) {
-                        Text(phone.title.isEmpty ? "Çalan şarkı yok" : phone.title).font(.system(size: 15, weight: .bold)).lineLimit(1)
-                        Text(phone.note.isEmpty ? phone.artist : phone.note).font(.system(size: 12)).foregroundStyle(.secondary).lineLimit(1)
+                        Text(phone.title.isEmpty ? t("n.nothing") : phone.title).font(.system(size: 15, weight: .bold)).lineLimit(1)
+                        Text(phone.note.isEmpty ? phone.artist : t(phone.note)).font(.system(size: 12)).foregroundStyle(.secondary).lineLimit(1)
                     }
                     .accessibilityElement(children: .combine)
                     Spacer(minLength: 0)
                 }
                 HStack(spacing: 4) {
-                    MlButton(icon: "backward.fill", label: "Önceki şarkı", size: 20) { phone.send("prev") }
+                    MlButton(icon: "backward.fill", label: t("b.prev"), size: 20) { phone.send("prev") }
                     MlButton(icon: phone.playing ? "pause.circle.fill" : "play.circle.fill",
-                             label: phone.playing ? "Duraklat" : "Çal", size: 40) { phone.send(phone.playing ? "pause" : "play") }
-                    MlButton(icon: "forward.fill", label: "Sonraki şarkı", size: 20) { phone.send("next") }
+                             label: t(phone.playing ? "b.pause" : "b.play"), size: 40) { phone.send(phone.playing ? "pause" : "play") }
+                    MlButton(icon: "forward.fill", label: t("b.next"), size: 20) { phone.send("next") }
                 }
                 HStack(spacing: 4) {
-                    MlButton(icon: "speaker.minus.fill", label: "Sesi kıs", size: 15) { phone.send("vol-") }
-                    MlButton(icon: phone.liked ? "heart.fill" : "heart", label: phone.liked ? "Beğenmekten vazgeç" : "Beğen", size: 18,
+                    MlButton(icon: "speaker.minus.fill", label: t("b.vol_down"), size: 15) { phone.send("vol-") }
+                    MlButton(icon: phone.liked ? "heart.fill" : "heart", label: t(phone.liked ? "b.unlike" : "b.like"), size: 18,
                              color: phone.liked ? Color(red: 0.12, green: 0.84, blue: 0.38) : .white) { phone.send("like") }
-                    MlButton(icon: "speaker.plus.fill", label: "Sesi aç", size: 15) { phone.send("vol+") }
+                    MlButton(icon: "speaker.plus.fill", label: t("b.vol_up"), size: 15) { phone.send("vol+") }
                 }
-                ProgressView(value: phone.volume).tint(.white).accessibilityLabel("Ses düzeyi")
+                ProgressView(value: phone.volume).tint(.white).accessibilityLabel(t("b.volume"))
             }
             .padding(.horizontal, 6)
         }

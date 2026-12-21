@@ -36,14 +36,46 @@ self.addEventListener("fetch", (e) => {
     })());
   }
 });
+// çocuk modu (src/app/kids.js postMessage): bayrak Cache Storage'da kalıcı (çalışan yeniden başlasa da)
+const KIDS_KEY = "/__ml-kids";
+self.addEventListener("message", (e) => {
+  if (e.data?.type !== "ml-kids") return;
+  e.waitUntil?.(caches.open("ml-flags").then((c) => (e.data.on ? c.put(KIDS_KEY, new Response("1")) : c.delete(KIDS_KEY))));
+});
+const kidsMode = () => caches.open("ml-flags").then((c) => c.match(KIDS_KEY)).then((r) => !!r).catch(() => false);
+// arayüz dili (src/app/i18n.js postMessage "ml-lang"): bildirim metinleri bu dilde; sunucu metni Türkçe olduğundan en/de'de türe göre genel metin
+const LANG_KEY = "/__ml-lang";
+self.addEventListener("message", (e) => {
+  if (e.data?.type !== "ml-lang") return;
+  e.waitUntil?.(caches.open("ml-flags").then((c) => c.put(LANG_KEY, new Response(String(e.data.lang || "tr")))));
+});
+const uiLang = () => caches.open("ml-flags").then((c) => c.match(LANG_KEY)).then((r) => (r ? r.text() : "tr")).catch(() => "tr");
+const SW_T = {
+  tr: { def: "Yeni bir bildirimin var", kids: "Yeni şarkılar seni bekliyor", msgT: "Yeni mesaj", msg1: "Okunmamış 1 mesajın var", msgN: "Okunmamış {n} mesajın var" },
+  en: { def: "You have a new notification", kids: "New songs are waiting for you", msgT: "New message", msg1: "You have 1 unread message", msgN: "You have {n} unread messages",
+    follow: "New follower", release: "New release from an artist you follow", invite: "You have a new invite", collab: "A shared playlist was updated", message: "New message" },
+  de: { def: "Du hast eine neue Benachrichtigung", kids: "Neue Songs warten auf dich", msgT: "Neue Nachricht", msg1: "Du hast 1 ungelesene Nachricht", msgN: "Du hast {n} ungelesene Nachrichten",
+    follow: "Neuer Follower", release: "Neuer Release eines Künstlers, dem du folgst", invite: "Du hast eine neue Einladung", collab: "Eine gemeinsame Playlist wurde aktualisiert", message: "Neue Nachricht" },
+};
+// sunucu metni (Türkçe) tr'de aynen; en/de'de türün genel metni
+const nText = (L, n, fb) => (L === "tr" ? n.payload?.text || fb : SW_T[L][n.type] || SW_T[L].def);
+const SOCIAL_URL = /^\/(mesajlar|arkadaslar|kullanici|jam|blend|ortak)(\/|$)/;
 self.addEventListener("push", (e) => {
   e.waitUntil((async () => {
-    let title = "MüzikLab", body = "Yeni bir bildirimin var", url = "/guncellemeler";
+    const L = SW_T[await uiLang()] ? await uiLang() : "tr", T = SW_T[L];
+    let title = "MüzikLab", body = T.def, url = "/guncellemeler";
+    if (await kidsMode()) { // sunucu sosyal bildirimi bu cihaza yollamaz; yine de gelirse içerik gösterilmez
+      let n = null; try { n = (await fetch("/api/social/notif?latest=1", { credentials: "include" }).then((r) => r.json())).items?.[0]; } catch {}
+      const link = n?.payload?.link || "";
+      if (n && !SOCIAL_URL.test(link) && n.type === "release") { title = n.payload?.title || title; body = nText(L, n, body); url = link || "/"; }
+      else { title = "MüzikLab"; body = T.kids; url = "/"; }
+      return self.registration.showNotification(title, { body, icon: "/icon-192.png", badge: "/favicon-32.png", tag: "ml", data: { url } });
+    }
     try {
       const [c, n] = await Promise.all([fetch("/api/social/counts", { credentials: "include" }).then((r) => r.json()), fetch("/api/social/notif?latest=1", { credentials: "include" }).then((r) => r.json())]);
       const last = n.items?.[0];
-      if (c.msg > 0 && !(last && !last.read && Date.now() / 1000 - last.at < 60)) { title = "Yeni mesaj"; body = c.msg === 1 ? "Okunmamış 1 mesajın var" : `Okunmamış ${c.msg} mesajın var`; url = "/mesajlar"; }
-      else if (last) { title = last.payload?.title || title; body = last.payload?.text || body; url = last.payload?.link || url; }
+      if (c.msg > 0 && !(last && !last.read && Date.now() / 1000 - last.at < 60)) { title = T.msgT; body = c.msg === 1 ? T.msg1 : T.msgN.replace("{n}", c.msg); url = "/mesajlar"; }
+      else if (last) { title = last.payload?.title || title; body = nText(L, last, body); url = last.payload?.link || url; }
     } catch {}
     await self.registration.showNotification(title, { body, icon: "/icon-192.png", badge: "/favicon-32.png", tag: "ml", renotify: true, data: { url } });
   })());

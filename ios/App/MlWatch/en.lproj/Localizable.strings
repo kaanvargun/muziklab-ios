@@ -1,0 +1,12 @@
+"n.connecting" = "Connecting to iPhone…";
+"n.unreachable" = "Could not reach iPhone";
+"n.nothing" = "Nothing playing";
+"b.prev" = "Previous song";
+"b.pause" = "Pause";
+"b.play" = "Play";
+"b.next" = "Next song";
+"b.vol_down" = "Volume down";
+"b.vol_up" = "Volume up";
+"b.like" = "Like";
+"b.unlike" = "Unlike";
+"b.volume" = "Volume";

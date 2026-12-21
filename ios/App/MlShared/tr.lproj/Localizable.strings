@@ -1,0 +1,16 @@
+"w.placeholder.title" = "Şarkı";
+"w.placeholder.artist" = "Sanatçı";
+"w.prev" = "Önceki";
+"w.play" = "Çal";
+"w.pause" = "Duraklat";
+"w.next" = "Sonraki";
+"w.tap.play" = "Çalmak için dokun";
+"w.tap.resume" = "Devam etmek için dokun";
+"w.empty.artist" = "Son çalınan şarkı burada görünür";
+"w.playing" = "Çalıyor";
+"w.paused" = "Duraklatıldı";
+"w.name" = "Şu an çalan";
+"w.desc" = "Çalan şarkı, kapak ve çal/duraklat.";
+"i.toggle" = "Çal / duraklat";
+"i.next" = "Sonraki şarkı";
+"i.prev" = "Önceki şarkı";

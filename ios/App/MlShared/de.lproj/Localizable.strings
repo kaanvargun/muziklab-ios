@@ -1,0 +1,16 @@
+"w.placeholder.title" = "Titel";
+"w.placeholder.artist" = "Interpret";
+"w.prev" = "Zurück";
+"w.play" = "Wiedergabe";
+"w.pause" = "Pause";
+"w.next" = "Weiter";
+"w.tap.play" = "Zum Abspielen tippen";
+"w.tap.resume" = "Zum Fortsetzen tippen";
+"w.empty.artist" = "Dein zuletzt gespielter Titel erscheint hier";
+"w.playing" = "Wiedergabe";
+"w.paused" = "Pausiert";
+"w.name" = "Aktueller Titel";
+"w.desc" = "Aktueller Titel, Cover und Wiedergabe/Pause.";
+"i.toggle" = "Wiedergabe / Pause";
+"i.next" = "Nächster Titel";
+"i.prev" = "Vorheriger Titel";
